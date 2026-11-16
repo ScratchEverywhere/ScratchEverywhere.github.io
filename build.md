@@ -215,7 +215,7 @@ The audio backend to be used. Can be one of `sdl2`, `sdl1`, `sdl3`, `libpulse`,
 | Libretro      | ❌     | ❌     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ✅         | ❌             | ❌         |
 | WASM          | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
 
-[^1]: the `flatland` audio backend should only be used when `flatland` is also
+[^1]: The `flatland` audio backend should only be used when `flatland` is also
     set for `SE_WINDOWING` and `SE_RENDERER`.
 
 Setting `SE_AUDIO_ENGINE` to `all` will include all supported audio engines in
