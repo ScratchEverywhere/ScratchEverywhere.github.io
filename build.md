@@ -70,8 +70,8 @@ SDKs and [Mist++](https://github.grady.link/mistpp) installed.
   `/opt/ps4-homebrew-sdk/target/include/orbis`.
 - **For webOS**, all you need is the webosbrew Native SDK installed to your home
   directory and ares-cli.
-- **For Original Xbox**, you'll need [nxdk](https://github.com/xboxDev/nxdk) and
-  [nxdk-sdl3_audio](https://github.com/Ryzee119/nxdk-sdl3/tree/nxaudio).
+- **For Original Xbox**, all you need is
+  [nxdk](https://github.com/xboxDev/nxdk).
 - **For PC and Libretro**, the only thing you need is `cmake`, as all other
   dependencies will be automatically downloaded.
 
