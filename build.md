@@ -253,9 +253,8 @@ not have a preference, then the preference of the renderer will be used instead.
 - **`gdi`:** `winmm`
 - **`citro2d`:** `sdl3`
 - **`gl2d`:** `nds`
-- **`xbox`:** `sdl3`
+- **`xbox`:** `xbox`
 - **`gx2`:** `wiiu`
-- **`nv2a`:** `xbox`
 - **`headless`:** `headless`
 
 ### `SE_BANNERTOOL`
@@ -374,38 +373,39 @@ Defaults to `72`.
 ### `SE_RENDERER`
 
 The renderer backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `opengl`,
-`opengl_core`, `gdi`, `d3d9`, `citro2d`, `gl2d`, `xbox`, `gx2`, `nv2a`,
-`headless`, or `all`.
+`opengl_core`, `gdi`, `d3d9`, `citro2d`, `gl2d`, `xbox`, `gx2`, `headless`, or
+`all`.
 
-> [!IMPORTANT]
-> The `xbox` renderer is deprecated and will be removed in a future release of
-> SE!.
+> [!NOTE]
+> The old `nv2a` renderer for Original Xbox has been renamed to `xbox`. For
+> compatibility, `SE_RENDERER` will use the `xbox` renderer when `nv2a` is
+> specified, but this may be removed in the future.
 
 #### Supported Renderers
 
-| Platform      | `d3d9` | `opengl_core` | `nv2a` | `xbox` | `gx2` | `sdl2` | `sdl3` | `opengl` | `gdi` | `sdl1` | `citro2d` | `gl2d` | `headless` |
-| ------------- | ------ | ------------- | ------ | ------ | ----- | ------ | ------ | -------- | ----- | ------ | --------- | ------ | ---------- |
-| GameCube      | ❌     | ❌            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| DS(i)         | ❌     | ❌            | ❌     | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ✅     | ✅         |
-| Wii           | ❌     | ❌            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ✅     | ❌        | ❌     | ✅         |
-| 3DS           | ❌     | ❌            | ❌     | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ✅        | ❌     | ✅         |
-| Wii U         | ❌     | ❌            | ❌     | ❌     | ✅    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| Switch        | ❌     | ✅            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| PSP           | ❌     | ❌            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| Vita          | ❌     | ❌            | ❌     | ❌     | ❌    | ✅     | ✅     | ❌       | ❌    | ✅     | ❌        | ❌     | ✅         |
-| PS4           | ❌     | ✅            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| webOS         | ❌     | ❌            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
-| Original Xbox | ❌     | ❌            | ✅     | ✅     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         |
-| Windows       | ✅     | ✅            | ❌     | ❌     | ❌    | ✅     | ✅     | ✅       | ✅    | ✅     | ❌        | ❌     | ✅         |
-| macOS         | ❌     | ✅            | ❌     | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         |
-| Linux/BSD     | ❌     | ✅            | ❌     | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         |
-| Libretro      | ❌     | ✅            | ❌     | ❌     | ❌    | ❌     | ❌     | ✅       | ❌    | ❌     | ❌        | ❌     | ❌         |
-| WASM          | ❌     | ✅            | ❌     | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         |
+| Platform      | `d3d9` | `opengl_core` | `xbox` | `gx2` | `sdl2` | `sdl3` | `opengl` | `gdi` | `sdl1` | `citro2d` | `gl2d` | `headless` |
+| ------------- | ------ | ------------- | ------ | ----- | ------ | ------ | -------- | ----- | ------ | --------- | ------ | ---------- |
+| GameCube      | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| DS(i)         | ❌     | ❌            | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ✅     | ✅         |
+| Wii           | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ✅     | ❌        | ❌     | ✅         |
+| 3DS           | ❌     | ❌            | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ✅        | ❌     | ✅         |
+| Wii U         | ❌     | ❌            | ❌     | ✅    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| Switch        | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| PSP           | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| Vita          | ❌     | ❌            | ❌     | ❌    | ✅     | ✅     | ❌       | ❌    | ✅     | ❌        | ❌     | ✅         |
+| PS4           | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| webOS         | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ✅         |
+| Original Xbox | ❌     | ❌            | ✅     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         |
+| Windows       | ✅     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ✅    | ✅     | ❌        | ❌     | ✅         |
+| macOS         | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         |
+| Linux/BSD     | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         |
+| Libretro      | ❌     | ✅            | ❌     | ❌    | ❌     | ❌     | ✅       | ❌    | ❌     | ❌        | ❌     | ❌         |
+| WASM          | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         |
 
-SE! prioritizes renderers in the following order: `d3d9`, `opengl_core`, `nv2a`,
-`xbox`, `gx2`, `sdl2`, `sdl3`, `opengl`, `gdi`, `sdl1`, `citro2d`, `gl2d`, and
-finally `headless`. It will pick the first renderer in that order that is
-supported by the target platform, unless the renderer is manually set.
+SE! prioritizes renderers in the following order: `d3d9`, `opengl_core`, `xbox`,
+`gx2`, `sdl2`, `sdl3`, `opengl`, `gdi`, `sdl1`, `citro2d`, `gl2d`, and finally
+`headless`. It will pick the first renderer in that order that is supported by
+the target platform, unless the renderer is manually set.
 
 Setting `SE_RENDERER` to `all` will include all supported renderers in the
 build. This is always allowed regardless of platform, and is the default.
@@ -417,11 +417,17 @@ Determines whether or not vector (SVG) images are supported. Defaults to `ON`.
 ### `SE_WINDOWING`
 
 The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
-`win32`, `3ds`, `nds`, `wiiu`, `nv2a`, `libretro`, `headless`, or `all`.
+`win32`, `3ds`, `nds`, `wiiu`, `xbox`, `libretro`, `headless`, or `all`.
+
+> [!NOTE]
+> The old `nv2a` windowing backend for Original Xbox has been renamed to `xbox`.
+> For compatibility, `SE_WINDOWING` will use the `xbox` windowing backend when
+> either `nv2a` or `sdl3` are specified on Original Xbox, but this may be
+> removed in the future.
 
 #### Supported Windowing Backends
 
-| Renderer              | `glfw` | `nv2a` | `sdl3` | `sdl2` | `sdl1` | `win32` | `3ds` | `nds` | `wiiu` | `headless` | `libretro` |
+| Renderer              | `glfw` | `xbox` | `sdl3` | `sdl2` | `sdl1` | `win32` | `3ds` | `nds` | `wiiu` | `headless` | `libretro` |
 | --------------------- | ------ | ------ | ------ | ------ | ------ | ------- | ----- | ----- | ------ | ---------- | ---------- |
 | `sdl1`                | ❌     | ❌     | ❌     | ❌     | ✅     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         |
 | `sdl2`                | ❌     | ❌     | ❌     | ✅     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         |
@@ -432,9 +438,8 @@ The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
 | `d3d9`                | ❌     | ❌     | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         |
 | `citro2d`             | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ✅    | ❌    | ❌     | ❌         | ❌         |
 | `gl2d`                | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ✅    | ❌     | ❌         | ❌         |
-| `xbox`                | ❌     | ❌     | ✅     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         |
+| `xbox`                | ❌     | ✅     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         |
 | `gl2`                 | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ✅     | ❌         | ❌         |
-| `nv2a`                | ❌     | ✅     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         |
 | `headless`            | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ✅         | ❌         |
 
 [^2]: When using the OpenGL Core renderer on Switch or WASM, only the `sdl2`
@@ -443,7 +448,7 @@ The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
 [^3]: When using the OpenGL and GL Core renderers on Libretro, only the
     `libretro` windowing backend is supported.
 
-SE! prioritizes windowing backends in the following order: `glfw`, `nv2a`,
+SE! prioritizes windowing backends in the following order: `glfw`, `xbox`,
 `sdl3`, `sdl2`, `sdl1`, `win32`, `3ds`, `nds`, `wiiu`, `headless`, and finally
 `libretro`. It will pick the first backend in that order that is supported by
 the chosen renderer, unless the windowing backend is manually set.
