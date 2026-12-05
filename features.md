@@ -35,6 +35,12 @@ Like TurboWarp, we have special custom blocks that only work on SE!. You can
 find a project containing and explaining them here:
 https://scratchbox.dev/project/K26OtTN2WDJ9
 
+## Extensions
+
+Scratch Everywhere! supports several types of extensions that allow you to add
+new functionality to the runtime. See the
+[introduction to custom extensions](/extensions/intro.md).
+
 ## Project Settings
 
 Some settings related to the runtime can be changed. See the
