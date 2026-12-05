@@ -107,7 +107,7 @@ features support specific features.
 - **[DS(i)]** Dual screen mode will not be supported.
 - **[DS(i)]** Only WAV audio is supported at the moment.
 - **[DS(i)/3DS]** ::sb touching color [#754D75]?:: and <!-- deno-fmt-ignore -->
-    :sb color [#754D75] is touching [#754D75]?:: are unimplemented.
+      ::sb color [#754D75] is touching [#754D75]?:: are unimplemented.
 - **[Wii]** If you're using a PAL Wii, you must use 50Hz.
 - **[3DS]** If a project has a bunch of large images, some may not load.
 - **[3DS]** Some vector images will appear bigger than they should.
