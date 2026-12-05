@@ -40,25 +40,25 @@ features support specific features.
 
 ### Features
 
-| Platform      | Cloud Variables | Native Extensions | Lua Extensions | Just-in-Time Compiler |
-| ------------- | --------------- | ----------------- | -------------- | --------------------- |
-| GameCube      | ❌              | ❌                | ✅             | ✅[^3]                |
-| DS(i)         | ❌              | ❌                | ❌             | ❌                    |
-| Wii           | ❌              | ❌                | ✅             | ✅                    |
-| Wii U         | ✅              | ❌                | ✅             | ✅                    |
-| 3DS           | ✅              | ❌                | ✅             | ✅                    |
-| Switch        | ❌              | ❌                | ✅             | ✅                    |
-| PSP           | ❌              | ❌                | ❌             | ❌                    |
-| Vita          | ❌              | ❌                | ✅             | ✅                    |
-| PS4           | ✅              | ❌                | ❌             | ✅                    |
-| webOS         | ❌              | ❌                | ✅             | ✅[^2]                |
-| Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    |
-| Original Xbox | ❌              | ❌                | ✅             | ✅                    |
-| Windows       | ✅              | ❌                | ✅             | ✅[^1]                |
-| macOS         | ✅              | ✅                | ✅             | ✅[^1]                |
-| Linux         | ✅              | ✅                | ✅             | ✅[^1]                |
-| Libretro      | ✅              | ❌                | ❌             | ✅[^1]                |
-| WASM          | ❌              | ❌                | ✅             | ❌                    |
+| Platform      | Cloud Variables | Native Extensions | Lua Extensions | JavaScript Extensions | Just-in-Time Compiler |
+| ------------- | --------------- | ----------------- | -------------- | --------------------- | --------------------- |
+| GameCube      | ❌              | ❌                | ✅             | ✅                    | ✅[^3]                |
+| DS(i)         | ❌              | ❌                | ❌             | ❌                    | ❌                    |
+| Wii           | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| Wii U         | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| 3DS           | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| Switch        | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| PSP           | ✅              | ❌                | ❌             | ❌                    | ❌                    |
+| Vita          | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| PS4           | ✅              | ❌                | ❌             | ❌                    | ✅                    |
+| webOS         | ✅              | ❌                | ✅             | ✅                    | ✅[^2]                |
+| Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    | ✅                    |
+| Original Xbox | ❌              | ❌                | ✅             | ✅                    | ✅                    |
+| Windows       | ✅              | ❌                | ✅             | ✅                    | ✅[^1]                |
+| macOS         | ✅              | ✅                | ✅             | ✅                    | ✅[^1]                |
+| Linux         | ✅              | ✅                | ✅             | ✅                    | ✅[^1]                |
+| Libretro      | ✅              | ❌                | ❌             | ❌                    | ✅[^1]                |
+| WASM          | ❌              | ❌                | ✅             | ✅                    | ❌                    |
 
 [^1]: Ubuntu Touch 16.04 does not support these features.
 
@@ -76,12 +76,12 @@ features support specific features.
 | ------------- | --- | ------------------ | ----------- | --------- |
 | GameCube      | ✅  | 🟡                 | ✅          | ❌        |
 | DS(i)         | ❌  | ❌                 | ✅          | ❌        |
-| Wii           | ✅  | 🟡                 | ✅          | ❌        |
+| Wii           | ✅  | ✅                 | ✅          | ✅        |
 | 3DS           | ✅  | ✅                 | ✅          | ✅        |
 | Wii U         | ✅  | ✅                 | ✅          | ✅        |
-| Switch        | ✅  | 🟡                 | ✅          | ❌        |
-| PSP           | ✅  | 🟡                 | ✅          | ❌        |
-| Vita          | ✅  | 🟡                 | ✅          | ❌        |
+| Switch        | ✅  | ✅                 | ✅          | ✅        |
+| PSP           | ✅  | ✅                 | ✅          | ✅        |
+| Vita          | ✅  | ✅                 | ✅          | ✅        |
 | PS4           | ✅  | ✅                 | ✅          | ✅        |
 | webOS         | ✅  | ✅                 | ✅          | ✅        |
 | Ubuntu Touch  | ✅  | 🟡[^6]             | ✅          | ✅[^6]    |
@@ -107,7 +107,7 @@ features support specific features.
 - **[DS(i)]** Dual screen mode will not be supported.
 - **[DS(i)]** Only WAV audio is supported at the moment.
 - **[DS(i)/3DS]** ::sb touching color [#754D75]?:: and <!-- deno-fmt-ignore -->
-  :sb color [#754D75] is touching [#754D75]?:: are unimplemented.
+    :sb color [#754D75] is touching [#754D75]?:: are unimplemented.
 - **[Wii]** If you're using a PAL Wii, you must use 50Hz.
 - **[3DS]** If a project has a bunch of large images, some may not load.
 - **[3DS]** Some vector images will appear bigger than they should.
