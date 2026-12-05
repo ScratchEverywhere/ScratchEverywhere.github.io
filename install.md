@@ -204,6 +204,19 @@ folder doesn't exist, create it.
 
 Then it should be as simple as opening the app on your TV from the home menu!
 
+## Ubuntu Touch
+
+Download the `scratch-ut<VERSION>.click` file, where `<VERSION>` is the version
+of Ubuntu Touch you are using.
+
+Install [UT Tweak Tool](https://open-store.io/app/ut-tweak-tool.sverzegnassi/)
+from the OpenStore and launch it. Navigate to Menu -> System -> Install click
+package, and select the downloaded `.click` file to install it.
+
+Place Scratch projects in `/home/phablet/.local/share/scratch-everywhere`.
+
+Then it should be as simple as opening the app!
+
 ## Original Xbox
 
 Download the `scratch-xbox.zip` file from the

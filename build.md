@@ -70,6 +70,8 @@ SDKs and [Mist++](https://github.grady.link/mistpp) installed.
   `/opt/ps4-homebrew-sdk/target/include/orbis`.
 - **For webOS**, all you need is the webosbrew Native SDK installed to your home
   directory and ares-cli.
+- **For Ubuntu Touch**, all you need is
+  [`clickable`](https://clickable-ut.dev/en/latest/).
 - **For Original Xbox**, all you need is
   [nxdk](https://github.com/xboxDev/nxdk).
 - **For PC and Libretro**, the only thing you need is `cmake`, as all other
@@ -126,6 +128,9 @@ done with `cmake`, though the exact commands differ between platforms:
   `cmake -B build/webos -S . -DCMAKE_TOOLCHAIN_FILE="~/arm-webos-linux-gnueabi_sdk-buildroot/share/buildroot/toolchainfile.cmake" -DSE_CLOUDVARS=OFF -DWEBOS=ON -DSE_RENDERER=sdl2 && make -C build/webos all package`.
   > [!NOTE]
   > webOS **requires** the `WEBOS=ON` flag. It will not compile without it.
+- **For Ubuntu Touch**, you need to run `clickable build -c <clickable>`.
+  Replace `<clickable>` with `clickable.yml` for the 24.04 build and
+  `clickable-16.04.yml` for the 16.04 build.
 - **For the Original Xbox**, you need to run
   `cmake -B build/xbox -DCMAKE_TOOLCHAIN_FILE="$NXDK_DIR/share/toolchain-nxdk.cmake" -DXBOX=ON && cmake --build build/xbox`.
   > [!NOTE]
@@ -208,6 +213,7 @@ The audio backend to be used. Can be one of `sdl2`, `sdl1`, `sdl3`, `libpulse`,
 | Vita          | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
 | PS4           | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
 | webOS         | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
+| Ubuntu Touch  | ❌     | ✅     | ✅[^2] | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
 | Original Xbox | ❌     | ❌     | ✅     | ❌         | ❌      | ❌    | ❌     | ✅     | ❌         | ❌             | ✅         |
 | Windows       | ✅     | ✅     | ✅     | ❌         | ✅      | ❌    | ❌     | ❌     | ❌         | ✅             | ✅         |
 | macOS         | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ✅             | ✅         |
@@ -236,6 +242,7 @@ not have a preference, then the preference of the renderer will be used instead.
 - **Vita:** No preference
 - **PS4:** No preference
 - **webOS:** No preference
+- **Ubuntu Touch:** No preference
 - **Original Xbox:** `xbox`
 - **Windows:** `winmm`
 - **macOS:** No preference
@@ -322,6 +329,7 @@ The allowed modes depend on the platform you are building for:
 | Vita          | ❌       | ✅       | ✅         |
 | PS4           | ❌       | ✅       | ✅         |
 | webOS         | ❌       | ❌       | ✅         |
+| Ubuntu Touch  | ✅       | ✅       | ✅         |
 | Original Xbox | ❌       | ✅       | ✅         |
 | Windows       | ✅       | ✅       | ✅         |
 | macOS         | ✅       | ✅       | ✅         |
@@ -331,8 +339,8 @@ The allowed modes depend on the platform you are building for:
 
 ### `SE_DOWNLOAD`
 
-Whether or not to allow downloading files. Currently, this is only used for
-Text-to-Speech blocks. Defaults to `ON` on all supported platforms.
+Whether or not to allow downloading files. This is used for Translate and Text
+to Speech (with DECtalk disabled). Defaults to `ON` on all supported platforms.
 
 ### `SE_INSPECTOR`
 
@@ -397,12 +405,15 @@ The renderer backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `opengl`,
 | Vita          | ❌     | ❌            | ❌     | ❌    | ✅     | ✅     | ❌       | ❌    | ✅     | ❌        | ❌     | ❌         | ✅         |
 | PS4           | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
 | webOS         | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| Ubuntu Touch  | ❌     | ❌            | ❌     | ❌    | ✅     | ✅[^2] | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
 | Original Xbox | ❌     | ❌            | ✅     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
 | Windows       | ✅     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ✅    | ✅     | ❌        | ❌     | ✅         | ✅         |
 | macOS         | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
 | Linux/BSD     | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
 | Libretro      | ❌     | ✅            | ❌     | ❌    | ❌     | ❌     | ✅       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
 | WASM          | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
+
+[^2]: Ubuntu Touch 16.04 does not support `sdl3`.
 
 SE! prioritizes renderers in the following order: `d3d9`, `opengl_core`, `xbox`,
 `gx2`, `sdl2`, `sdl3`, `opengl`, `gdi`, `sdl1`, `citro2d`, `gl2d`, and finally
@@ -436,8 +447,8 @@ The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
 | `sdl1`                | ❌     | ❌     | ❌     | ❌     | ✅     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
 | `sdl2`                | ❌     | ❌     | ❌     | ✅     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
 | `sdl3`                | ❌     | ❌     | ✅     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `opengl`[^3]          | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
-| `opengl_core`[^2][^3] | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
+| `opengl`[^4]          | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
+| `opengl_core`[^3][^4] | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
 | `gdi`                 | ❌     | ❌     | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
 | `d3d9`                | ❌     | ❌     | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
 | `citro2d`             | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ✅    | ❌    | ❌     | ❌         | ❌         | ❌         |
@@ -447,10 +458,10 @@ The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
 | `flatland`            | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ✅         |
 | `headless`            | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ✅         | ❌         | ❌         |
 
-[^2]: When using the OpenGL Core renderer on Switch or WASM, only the `sdl2`
+[^3]: When using the OpenGL Core renderer on Switch or WASM, only the `sdl2`
     windowing backend is supported.
 
-[^3]: When using the OpenGL and GL Core renderers on Libretro, only the
+[^4]: When using the OpenGL and GL Core renderers on Libretro, only the
     `libretro` windowing backend is supported.
 
 SE! prioritizes windowing backends in the following order: `glfw`, `xbox`,

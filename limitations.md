@@ -52,6 +52,7 @@ features support specific features.
 | Vita          | ❌              | ❌                | ✅             | ✅                    |
 | PS4           | ✅              | ❌                | ❌             | ✅                    |
 | webOS         | ❌              | ❌                | ✅             | ✅[^2]                |
+| Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    |
 | Original Xbox | ❌              | ❌                | ✅             | ✅                    |
 | Windows       | ✅              | ❌                | ✅             | ✅[^1]                |
 | macOS         | ✅              | ✅                | ✅             | ✅[^1]                |
@@ -59,17 +60,19 @@ features support specific features.
 | Libretro      | ✅              | ❌                | ❌             | ✅[^1]                |
 | WASM          | ❌              | ❌                | ✅             | ❌                    |
 
-[^1]: PC and Libretro only support JIT on `x86_64` (`amd64`), `aarch64`
+[^1]: Ubuntu Touch 16.04 does not support these features.
+
+[^2]: PC and Libretro only support JIT on `x86_64` (`amd64`), `aarch64`
     (`arm64`), `i386` and `i686` (`x86`), and `riscv64`.
 
-[^2]: webOS only supports JIT on `aarch64` (`arm64`).
+[^3]: webOS only supports JIT on `aarch64` (`arm64`).
 
-[^3]: GameCube currently has the JIT compiler disabled by default. You will need
+[^4]: GameCube currently has the JIT compiler disabled by default. You will need
     to manually enable it in the project settings.
 
 ### Extensions
 
-| Platform      | Pen | Text to Speech[^4] | Makey Makey | Translate |
+| Platform      | Pen | Text to Speech[^5] | Makey Makey | Translate |
 | ------------- | --- | ------------------ | ----------- | --------- |
 | GameCube      | ✅  | 🟡                 | ✅          | ❌        |
 | DS(i)         | ❌  | ❌                 | ✅          | ❌        |
@@ -81,6 +84,7 @@ features support specific features.
 | Vita          | ✅  | 🟡                 | ✅          | ❌        |
 | PS4           | ✅  | ✅                 | ✅          | ✅        |
 | webOS         | ✅  | ✅                 | ✅          | ✅        |
+| Ubuntu Touch  | ✅  | 🟡[^6]             | ✅          | ✅[^6]    |
 | Original Xbox | ✅  | ✅                 | ✅          | ✅        |
 | Windows       | ✅  | ✅                 | ✅          | ✅        |
 | macOS         | ✅  | ✅                 | ✅          | ✅        |
@@ -88,10 +92,13 @@ features support specific features.
 | Libretro      | ✅  | ✅                 | ✅          | ✅        |
 | WASM          | ✅  | 🟡                 | ✅          | ❌        |
 
-[^4]: Text-to-Speech can use either the official Scratch servers (if the
+[^5]: Text-to-Speech can use either the official Scratch servers (if the
     platform supports it), or DECtalk, which runs locally but is not 100%
     accurate. Platforms marked with a 🟡 support DECtalk only, while those with
     a ✅ support both.
+
+[^6]: Ubuntu Touch 16.04 does not support DECtalk or downloading (official Text
+    to Speech or Translate).
 
 ### Misc Notes
 
