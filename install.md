@@ -243,6 +243,18 @@ place Scratch projects in `E:\ScratchEverywhere`.
 
 Then it should be as simple as running `default.xbe`!
 
+## Xbox 360
+
+Download the `scratch-xbox360.xex` file from the
+[Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
+or
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-xbox360/main/Scratch%20Everywhere!%20Xbox%20360%20Nightly.zip).
+
+Copy the file to your Xbox 360. Place it wherever you'd like, and place Scratch
+projects in a `scratch-everywhere-xbox360` folder located next to it.
+
+Then it should be as simple as running `scratch-xbox360.xex` from Aurora!
+
 ## PC (Windows, Mac, Linux)
 
 Download the respective executable file for your operating system from the

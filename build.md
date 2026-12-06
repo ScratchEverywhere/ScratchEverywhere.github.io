@@ -74,6 +74,8 @@ SDKs and [Mist++](https://github.grady.link/mistpp) installed.
   [`clickable`](https://clickable-ut.dev/en/latest/).
 - **For Original Xbox**, all you need is
   [nxdk](https://github.com/xboxDev/nxdk).
+- **For Xbox 360**, all you need is [xsdk](https://github.com/xenosworks/xsdk).
+  You will need to follow the setup guide to build `libxsdk.a`.
 - **For PC and Libretro**, the only thing you need is `cmake`, as all other
   dependencies will be automatically downloaded.
 
@@ -135,6 +137,17 @@ done with `cmake`, though the exact commands differ between platforms:
   `cmake -B build/xbox -DCMAKE_TOOLCHAIN_FILE="$NXDK_DIR/share/toolchain-nxdk.cmake" -DXBOX=ON && cmake --build build/xbox`.
   > [!NOTE]
   > Original Xbox requires the `XBOX=ON` flag.
+- **For Xbox 360**, you need to run:
+  ```
+  cmake -S . -B build/xbox360 -G Ninja \
+    -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/xbox360-toolchain.cmake" \
+    -DXSDK_ROOT="$HOME/xsdk" \
+    -DXSDK_TOOLCHAIN="$PWD/build/xsdk-gcc" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+  cmake --build build/xbox360 -j "$(nproc)"
+  ```
 - **For Windows**, you need to run
   `cmake -B build-windows && cmake --build build-windows`.
 - **For macOS**, you need to run
@@ -197,29 +210,31 @@ Can be either `miniz` or `minizip`.
 ### `SE_AUDIO_ENGINE`
 
 The audio backend to be used. Can be one of `sdl2`, `sdl1`, `sdl3`, `libpulse`,
-`winmm`, `nds`, `wiiu`, `libretro`, `flatland`, `headless`, or `all`.
+`winmm`, `nds`, `wiiu`, `xbox`, `xbox360`, `libretro`, `flatland`, `headless`,
+or `all`.
 
 #### Supported Audio Engines
 
-| Platform      | `sdl1` | `sdl2` | `sdl3` | `libpulse` | `winmm` | `nds` | `wiiu` | `xbox` | `libretro` | `flatland`[^1] | `headless` |
-| ------------- | ------ | ------ | ------ | ---------- | ------- | ----- | ------ | ------ | ---------- | -------------- | ---------- |
-| GameCube      | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| DS(i)         | ❌     | ❌     | ❌     | ❌         | ❌      | ✅    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| Wii           | ✅     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| 3DS           | ❌     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| Wii U         | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ✅     | ❌     | ❌         | ❌             | ✅         |
-| Switch        | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| PSP           | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| Vita          | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| PS4           | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| webOS         | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| Ubuntu Touch  | ❌     | ✅     | ✅[^2] | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
-| Original Xbox | ❌     | ❌     | ✅     | ❌         | ❌      | ❌    | ❌     | ✅     | ❌         | ❌             | ✅         |
-| Windows       | ✅     | ✅     | ✅     | ❌         | ✅      | ❌    | ❌     | ❌     | ❌         | ✅             | ✅         |
-| macOS         | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ✅             | ✅         |
-| Linux/BSD     | ✅     | ✅     | ✅     | ✅         | ❌      | ❌    | ❌     | ❌     | ❌         | ✅             | ✅         |
-| Libretro      | ❌     | ❌     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ✅         | ❌             | ❌         |
-| WASM          | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌         | ❌             | ✅         |
+| Platform      | `sdl1` | `sdl2` | `sdl3` | `libpulse` | `winmm` | `nds` | `wiiu` | `xbox` | `xbox360` | `libretro` | `flatland`[^1] | `headless` |
+| ------------- | ------ | ------ | ------ | ---------- | ------- | ----- | ------ | ------ | --------- | ---------- | -------------- | ---------- |
+| GameCube      | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| DS(i)         | ❌     | ❌     | ❌     | ❌         | ❌      | ✅    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Wii           | ✅     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| 3DS           | ❌     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Wii U         | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ✅     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Switch        | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| PSP           | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Vita          | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| PS4           | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| webOS         | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Ubuntu Touch  | ❌     | ✅     | ✅[^2] | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
+| Original Xbox | ❌     | ❌     | ✅     | ❌         | ❌      | ❌    | ❌     | ✅     | ❌        | ❌         | ❌             | ✅         |
+| Xbox 360      | ❌     | ❌     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ✅        | ❌         | ❌             | ✅         |
+| Windows       | ✅     | ✅     | ✅     | ❌         | ✅      | ❌    | ❌     | ❌     | ❌        | ❌         | ✅             | ✅         |
+| macOS         | ✅     | ✅     | ✅     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ✅             | ✅         |
+| Linux/BSD     | ✅     | ✅     | ✅     | ✅         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ✅             | ✅         |
+| Libretro      | ❌     | ❌     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ✅         | ❌             | ❌         |
+| WASM          | ❌     | ✅     | ❌     | ❌         | ❌      | ❌    | ❌     | ❌     | ❌        | ❌         | ❌             | ✅         |
 
 [^1]: The `flatland` audio backend should only be used when `flatland` is also
     set for `SE_WINDOWING` and `SE_RENDERER`.
@@ -244,6 +259,7 @@ not have a preference, then the preference of the renderer will be used instead.
 - **webOS:** No preference
 - **Ubuntu Touch:** No preference
 - **Original Xbox:** `xbox`
+- **Xbox 360:** `xbox360`
 - **Windows:** `winmm`
 - **macOS:** No preference
 - **Linux/BSD:** `libpulse`
@@ -262,6 +278,7 @@ not have a preference, then the preference of the renderer will be used instead.
 - **`citro2d`:** `3ds`
 - **`gl2d`:** `nds`
 - **`xbox`:** `xbox`
+- **`xbox360`:** `xbox360`
 - **`gx2`:** `wiiu`
 - **`flatland`:** `flatland`
 - **`headless`:** `headless`
@@ -331,6 +348,7 @@ The allowed modes depend on the platform you are building for:
 | webOS         | ❌       | ❌       | ✅         |
 | Ubuntu Touch  | ✅       | ✅       | ✅         |
 | Original Xbox | ❌       | ✅       | ✅         |
+| Xbox 360      | ❌       | ✅       | ✅         |
 | Windows       | ✅       | ✅       | ✅         |
 | macOS         | ✅       | ✅       | ✅         |
 | Linux/BSD     | ✅       | ✅       | ✅         |
@@ -383,8 +401,8 @@ Defaults to `72`.
 ### `SE_RENDERER`
 
 The renderer backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `opengl`,
-`opengl_core`, `gdi`, `d3d9`, `citro2d`, `gl2d`, `xbox`, `gx2`, `flatland`,
-`headless`, or `all`.
+`opengl_core`, `gdi`, `d3d9`, `citro2d`, `gl2d`, `xbox`, `xbox360`, `gx2`,
+`flatland`, `headless`, or `all`.
 
 > [!NOTE]
 > The old `nv2a` renderer for Original Xbox has been renamed to `xbox`. For
@@ -393,25 +411,26 @@ The renderer backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `opengl`,
 
 #### Supported Renderers
 
-| Platform      | `d3d9` | `opengl_core` | `xbox` | `gx2` | `sdl2` | `sdl3` | `opengl` | `gdi` | `sdl1` | `citro2d` | `gl2d` | `flatland` | `headless` |
-| ------------- | ------ | ------------- | ------ | ----- | ------ | ------ | -------- | ----- | ------ | --------- | ------ | ---------- | ---------- |
-| GameCube      | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| DS(i)         | ❌     | ❌            | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ✅     | ❌         | ✅         |
-| Wii           | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ✅     | ❌        | ❌     | ❌         | ✅         |
-| 3DS           | ❌     | ❌            | ❌     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ✅        | ❌     | ❌         | ✅         |
-| Wii U         | ❌     | ❌            | ❌     | ✅    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| Switch        | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| PSP           | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| Vita          | ❌     | ❌            | ❌     | ❌    | ✅     | ✅     | ❌       | ❌    | ✅     | ❌        | ❌     | ❌         | ✅         |
-| PS4           | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| webOS         | ❌     | ❌            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
-| Ubuntu Touch  | ❌     | ❌            | ❌     | ❌    | ✅     | ✅[^2] | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
-| Original Xbox | ❌     | ❌            | ✅     | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
-| Windows       | ✅     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ✅    | ✅     | ❌        | ❌     | ✅         | ✅         |
-| macOS         | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
-| Linux/BSD     | ❌     | ✅            | ❌     | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
-| Libretro      | ❌     | ✅            | ❌     | ❌    | ❌     | ❌     | ✅       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
-| WASM          | ❌     | ✅            | ❌     | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
+| Platform      | `d3d9` | `opengl_core` | `xbox` | `xbox360` | `gx2` | `sdl2` | `sdl3` | `opengl` | `gdi` | `sdl1` | `citro2d` | `gl2d` | `flatland` | `headless` |
+| ------------- | ------ | ------------- | ------ | --------- | ----- | ------ | ------ | -------- | ----- | ------ | --------- | ------ | ---------- | ---------- |
+| GameCube      | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| DS(i)         | ❌     | ❌            | ❌     | ❌        | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ✅     | ❌         | ✅         |
+| Wii           | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ✅     | ❌        | ❌     | ❌         | ✅         |
+| 3DS           | ❌     | ❌            | ❌     | ❌        | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ✅        | ❌     | ❌         | ✅         |
+| Wii U         | ❌     | ❌            | ❌     | ❌        | ✅    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| Switch        | ❌     | ✅            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| PSP           | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| Vita          | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ✅     | ❌       | ❌    | ✅     | ❌        | ❌     | ❌         | ✅         |
+| PS4           | ❌     | ✅            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| webOS         | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ✅         |
+| Ubuntu Touch  | ❌     | ❌            | ❌     | ❌        | ❌    | ✅     | ✅[^2] | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
+| Original Xbox | ❌     | ❌            | ✅     | ❌        | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
+| Xbox 360      | ❌     | ❌            | ❌     | ✅        | ❌    | ❌     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         |            |
+| Windows       | ✅     | ✅            | ❌     | ❌        | ❌    | ✅     | ✅     | ✅       | ✅    | ✅     | ❌        | ❌     | ✅         | ✅         |
+| macOS         | ❌     | ✅            | ❌     | ❌        | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
+| Linux/BSD     | ❌     | ✅            | ❌     | ❌        | ❌    | ✅     | ✅     | ✅       | ❌    | ✅     | ❌        | ❌     | ✅         | ✅         |
+| Libretro      | ❌     | ✅            | ❌     | ❌        | ❌    | ❌     | ❌     | ✅       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
+| WASM          | ❌     | ✅            | ❌     | ❌        | ❌    | ✅     | ❌     | ❌       | ❌    | ❌     | ❌        | ❌     | ❌         | ❌         |
 
 [^2]: Ubuntu Touch 16.04 does not support `sdl3`.
 
@@ -431,8 +450,8 @@ Determines whether or not vector (SVG) images are supported. Defaults to `ON`.
 ### `SE_WINDOWING`
 
 The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
-`win32`, `3ds`, `nds`, `wiiu`, `xbox`, `libretro`, `flatland`, `headless`, or
-`all`.
+`win32`, `3ds`, `nds`, `wiiu`, `xbox`, `xbox360`, `libretro`, `flatland`,
+`headless`, or `all`.
 
 > [!NOTE]
 > The old `nv2a` windowing backend for Original Xbox has been renamed to `xbox`.
@@ -442,21 +461,22 @@ The windowing backend to be used. Can be one of `sdl1`, `sdl2`, `sdl3`, `glfw`,
 
 #### Supported Windowing Backends
 
-| Renderer              | `glfw` | `xbox` | `sdl3` | `sdl2` | `sdl1` | `win32` | `3ds` | `nds` | `wiiu` | `headless` | `libretro` | `flatland` |
-| --------------------- | ------ | ------ | ------ | ------ | ------ | ------- | ----- | ----- | ------ | ---------- | ---------- | ---------- |
-| `sdl1`                | ❌     | ❌     | ❌     | ❌     | ✅     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `sdl2`                | ❌     | ❌     | ❌     | ✅     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `sdl3`                | ❌     | ❌     | ✅     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `opengl`[^4]          | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
-| `opengl_core`[^3][^4] | ✅     | ❌     | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
-| `gdi`                 | ❌     | ❌     | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `d3d9`                | ❌     | ❌     | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `citro2d`             | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ✅    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `gl2d`                | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ✅    | ❌     | ❌         | ❌         | ❌         |
-| `xbox`                | ❌     | ✅     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
-| `gl2`                 | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ✅     | ❌         | ❌         | ❌         |
-| `flatland`            | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ✅         |
-| `headless`            | ❌     | ❌     | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ✅         | ❌         | ❌         |
+| Renderer              | `glfw` | `xbox` | `xbox360` | `sdl3` | `sdl2` | `sdl1` | `win32` | `3ds` | `nds` | `wiiu` | `headless` | `libretro` | `flatland` |
+| --------------------- | ------ | ------ | --------- | ------ | ------ | ------ | ------- | ----- | ----- | ------ | ---------- | ---------- | ---------- |
+| `sdl1`                | ❌     | ❌     | ❌        | ❌     | ❌     | ✅     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `sdl2`                | ❌     | ❌     | ❌        | ❌     | ✅     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `sdl3`                | ❌     | ❌     | ❌        | ✅     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `opengl`[^4]          | ✅     | ❌     | ❌        | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
+| `opengl_core`[^3][^4] | ✅     | ❌     | ❌        | ✅     | ✅     | ✅     | ✅      | ❌    | ❌    | ❌     | ❌         | ✅         | ❌         |
+| `gdi`                 | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `d3d9`                | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ✅      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `citro2d`             | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ❌      | ✅    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `gl2d`                | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ❌      | ❌    | ✅    | ❌     | ❌         | ❌         | ❌         |
+| `xbox`                | ❌     | ✅     | ❌        | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `xbox360`             | ❌     | ❌     | ✅        | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ❌         |
+| `gl2`                 | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ✅     | ❌         | ❌         | ❌         |
+| `flatland`            | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ❌         | ❌         | ✅         |
+| `headless`            | ❌     | ❌     | ❌        | ❌     | ❌     | ❌     | ❌      | ❌    | ❌    | ❌     | ✅         | ❌         | ❌         |
 
 [^3]: When using the OpenGL Core renderer on Switch or WASM, only the `sdl2`
     windowing backend is supported.

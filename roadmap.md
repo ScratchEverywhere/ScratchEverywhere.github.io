@@ -9,7 +9,6 @@
 
 - Bug fixing and Scratch parity
 - Get all blocks working
-- Implement most TurboWarp extensions
 
 ## SDL2 Platforms
 

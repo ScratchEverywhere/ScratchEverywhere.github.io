@@ -19,7 +19,7 @@ previewing changes.
 
 ## Contributions
 
-If you would like to contribute to Scratch Everywhere!, see our
+If you would like to contribute to Scratch Everywhere! or the website, see our
 [contributing guide](https://github.com/ScratchEverywhere/ScratchEverywhere/blob/main/CONTRIBUTING.md).
 
 ## Disclaimer

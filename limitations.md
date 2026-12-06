@@ -54,10 +54,11 @@ features support specific features.
 | webOS         | ✅              | ❌                | ✅             | ✅                    | ✅[^3]                |
 | Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    | ✅                    |
 | Original Xbox | ❌              | ❌                | ✅             | ✅                    | ✅                    |
-| Windows       | ✅              | ❌                | ✅             | ✅                    | ✅[^1]                |
-| macOS         | ✅              | ✅                | ✅             | ✅                    | ✅[^1]                |
-| Linux         | ✅              | ✅                | ✅             | ✅                    | ✅[^1]                |
-| Libretro      | ✅              | ❌                | ❌             | ❌                    | ✅[^1]                |
+| Xbox 360      | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| Windows       | ✅              | ❌                | ✅             | ✅                    | ✅[^2]                |
+| macOS         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
+| Linux         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
+| Libretro      | ✅              | ❌                | ❌             | ❌                    | ✅[^2]                |
 | WASM          | ❌              | ❌                | ✅             | ✅                    | ❌                    |
 
 [^1]: Ubuntu Touch 16.04 does not support these features.
@@ -86,6 +87,7 @@ features support specific features.
 | webOS         | ✅  | ✅                 | ✅          | ✅        |
 | Ubuntu Touch  | ✅  | 🟡[^6]             | ✅          | ✅[^6]    |
 | Original Xbox | ✅  | ✅                 | ✅          | ✅        |
+| Xbox 360      | ✅  | ✅                 | ✅          | ✅        |
 | Windows       | ✅  | ✅                 | ✅          | ✅        |
 | macOS         | ✅  | ✅                 | ✅          | ✅        |
 | Linux         | ✅  | ✅                 | ✅          | ✅        |
