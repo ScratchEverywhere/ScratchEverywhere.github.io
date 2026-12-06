@@ -65,7 +65,7 @@ files from the Internet, you can manually install them:
 1. Find the extension you would like to use
 2. Click "Copy URL"
 
-![Copy URL button on the extension gallery](/pictures/copy-url.png)
+![Copy URL button in the extension gallery](/pictures/copy-url.png)
 
 3. Paste the URL into your browser
 4. On the resulting page, right click -> Save Page As...
