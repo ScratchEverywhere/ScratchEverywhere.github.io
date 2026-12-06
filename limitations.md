@@ -42,7 +42,7 @@ features support specific features.
 
 | Platform      | Cloud Variables | Native Extensions | Lua Extensions | JavaScript Extensions | Just-in-Time Compiler |
 | ------------- | --------------- | ----------------- | -------------- | --------------------- | --------------------- |
-| GameCube      | ❌              | ❌                | ✅             | ✅                    | ✅[^3]                |
+| GameCube      | ❌              | ❌                | ✅             | ✅                    | ✅[^4]                |
 | DS(i)         | ❌              | ❌                | ❌             | ❌                    | ❌                    |
 | Wii           | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | Wii U         | ✅              | ❌                | ✅             | ✅                    | ✅                    |
@@ -51,7 +51,7 @@ features support specific features.
 | PSP           | ✅              | ❌                | ❌             | ❌                    | ❌                    |
 | Vita          | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | PS4           | ✅              | ❌                | ❌             | ✅                    | ✅                    |
-| webOS         | ✅              | ❌                | ✅             | ✅                    | ✅[^2]                |
+| webOS         | ✅              | ❌                | ✅             | ✅                    | ✅[^3]                |
 | Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    | ✅                    |
 | Original Xbox | ❌              | ❌                | ✅             | ✅                    | ✅                    |
 | Windows       | ✅              | ❌                | ✅             | ✅                    | ✅[^1]                |
