@@ -59,7 +59,7 @@ features support specific features.
 | macOS         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
 | Linux         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
 | Libretro      | ✅              | ❌                | ❌             | ❌                    | ✅[^2]                |
-| WASM          | ❌              | ❌                | ✅             | ✅                    | ❌                    |
+| WASM          | ❌              | ❌                | ✅             | ✅                    | ✅                    |
 
 [^1]: Ubuntu Touch 16.04 does not support these features.
 
@@ -104,12 +104,12 @@ features support specific features.
 
 ### Misc Notes
 
+<!-- deno-fmt-ignore -->
 - **[Wii, Wii U, GameCube, Switch, PS4, Original Xbox]** The first controller
   connected will be the only one that will work.
 - **[DS(i)]** Dual screen mode will not be supported.
 - **[DS(i)]** Only WAV audio is supported at the moment.
-- **[DS(i)/3DS]** ::sb touching color [#754D75]?:: and <!-- deno-fmt-ignore -->
-  :sb color [#754D75] is touching [#754D75]?:: are unimplemented.
+- **[DS(i)/3DS]** ::sb touching color [#754D75]?:: and ::sb color [#754D75] is touching [#754D75]?:: are unimplemented.
 - **[Wii]** If you're using a PAL Wii, you must use 50Hz.
 - **[3DS]** If a project has a bunch of large images, some may not load.
 - **[3DS]** Some vector images will appear bigger than they should.
