@@ -1,7 +1,8 @@
 # Limitations
 
-As this is in a very work in progress state, you will encounter many bugs,
-crashes, and things that will just not work.
+Scratch Everywhere! doesn't support everything that Scratch does, and some
+features are only available on certain platforms. This page lists the known
+limitations.
 
 ## General Limitations
 
