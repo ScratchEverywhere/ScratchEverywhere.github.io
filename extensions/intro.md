@@ -55,6 +55,21 @@ automatically loaded when a project uses them.
 > Not all JavaScript extensions are compatible with Scratch Everywhere!. In
 > particular, any extension that touches the **DOM or renderer** will not work.
 
+#### Permissions
+
+JavaScript extensions are sandboxed, and Scratch Everywhere! will ask for your
+permission before a project can do any of the following:
+
+- Download and run JavaScript extensions from the Internet (the addresses are
+  shown in the prompt).
+- Use the network (send and receive data over the Internet).
+- Open a URL in your browser (only available on platforms with a desktop
+  windowing system, such as PC).
+
+You can choose to deny the request, allow it, or always allow it for that
+project. On builds without the menu, requests to use the network and to download
+extensions are allowed automatically.
+
 #### Downloading JavaScript Extensions from TurboWarp
 
 Scratch Everywhere! automatically downloads extensions from

@@ -75,7 +75,10 @@ export const nightlyBuilds: NightlyBuild[] = [
   { name: "Vita", workflow: "nightly-vita" },
   { name: "PS4", workflow: "nightly-ps4" },
   { name: "webOS", workflow: "nightly-webos" },
+  { name: "Ubuntu Touch", workflow: "nightly-ut" },
   { name: "Original Xbox", workflow: "nightly-xbox" },
+  { name: "Xbox 360", workflow: "nightly-xbox360" },
+  { name: "Playdate", workflow: "nightly-playdate" },
   { name: "PC", workflow: "nightly-pc" },
   { name: "Libretro", workflow: "nightly-libretro" },
 ];

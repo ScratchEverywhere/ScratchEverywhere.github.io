@@ -5,17 +5,14 @@ import LandingSection from "./LandingSection.vue";
 const repo = "ScratchEverywhere/ScratchEverywhere";
 const branch = "main";
 
-const nightlyUrl = (workflow: string) => {
-  const file = /\.ya?ml$/.test(workflow) ? workflow : `${workflow}.yml`;
-  return `https://nightly.link/${repo}/workflows/${file}/${branch}`;
-};
+const nightlyUrl = `https://nightly.link/${repo}/workflows/nightly/${branch}`;
 </script>
 
 <template>
   <LandingSection title="Nightly builds">
     <ul class="builds">
       <li v-for="build in nightlyBuilds" :key="build.workflow">
-        <a class="build" :href="nightlyUrl(build.workflow)">
+        <a class="build" :href="nightlyUrl">
           <h3 class="build-name">{{ build.name }}</h3>
           <img
             :src="badgeUrl(build.workflow)"

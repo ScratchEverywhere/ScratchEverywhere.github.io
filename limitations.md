@@ -9,10 +9,12 @@ crashes, and things that will just not work.
   you know of a block that's causing problems).
 - Performance is poor when running complex projects, specifically those with
   many clones or lots of blocks running at once.
-  - Some older platforms (Original Xbox, DS(i), GameCube, PSP) especially
-    struggle due to memory constraints. Try to keep projects small on these
-    platforms.
+  - Some older platforms (Original Xbox, DS(i), GameCube, PSP, Playdate)
+    especially struggle due to memory constraints. Try to keep projects small on
+    these platforms.
 - Sounds may take time to load when playing them for the first time.
+- If a project uses almost all of your device's memory, you will see a
+  [memory warning](/features#memory-warnings) and your device may crash.
 
 ## Unimplemented Blocks
 
@@ -48,13 +50,14 @@ features support specific features.
 | Wii U         | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | 3DS           | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | Switch        | ✅              | ❌                | ✅             | ✅                    | ✅                    |
-| PSP           | ✅              | ❌                | ❌             | ❌                    | ❌                    |
+| PSP           | ✅              | ❌                | ❌             | ❌                    | ✅[^4]                |
 | Vita          | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | PS4           | ✅              | ❌                | ❌             | ✅                    | ✅                    |
 | webOS         | ✅              | ❌                | ✅             | ✅                    | ✅[^3]                |
 | Ubuntu Touch  | ✅[^1]          | ✅[^1]            | ✅             | ✅                    | ✅                    |
-| Original Xbox | ❌              | ❌                | ✅             | ✅                    | ✅                    |
+| Original Xbox | ✅              | ❌                | ✅             | ✅                    | ✅                    |
 | Xbox 360      | ✅              | ❌                | ✅             | ✅                    | ✅                    |
+| Playdate      | ❌              | ❌                | ❌             | ❌                    | ✅[^4][^7]            |
 | Windows       | ✅              | ❌                | ✅             | ✅                    | ✅[^2]                |
 | macOS         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
 | Linux         | ✅              | ✅                | ✅             | ✅                    | ✅[^2]                |
@@ -68,8 +71,11 @@ features support specific features.
 
 [^3]: webOS only supports JIT on `aarch64` (`arm64`).
 
-[^4]: GameCube currently has the JIT compiler disabled by default. You will need
-    to manually enable it in the project settings.
+[^4]: GameCube, PSP, and Playdate currently have the JIT compiler disabled by
+    default. You will need to manually enable it in the project settings.
+
+[^7]: The Playdate simulator does not support the JIT compiler, only the device
+    does.
 
 ### Extensions
 
@@ -88,6 +94,7 @@ features support specific features.
 | Ubuntu Touch  | ✅  | 🟡[^6]             | ✅          | ✅[^6]    |
 | Original Xbox | ✅  | ✅                 | ✅          | ✅        |
 | Xbox 360      | ✅  | ✅                 | ✅          | ✅        |
+| Playdate      | ✅  | ❌                 | ✅          | ❌        |
 | Windows       | ✅  | ✅                 | ✅          | ✅        |
 | macOS         | ✅  | ✅                 | ✅          | ✅        |
 | Linux         | ✅  | ✅                 | ✅          | ✅        |
@@ -115,6 +122,13 @@ features support specific features.
 - **[3DS]** Some vector images will appear bigger than they should.
 - **[PSP]** Images cannot be over 512x512.
 - **[Vita]** Back touch will not be supported.
+- **[Playdate]** The screen is 1-bit, so all images are dithered. The dithering
+  can be changed in the project's settings (see the
+  [settings page](/settings#playdate-settings)).
+- **[Playdate]** There is no mouse or touchscreen. The crank can be used to move
+  the mouse (see the [controls page](/controls)).
+- **[Playdate]** Projects must be kept small, and loading a project for the
+  first time may take a while as its images and MP3s are converted.
 - **[Original Xbox]** UI and projects might fail to load graphical assets from
   time to time. Rebooting your Xbox should fix this.
 - **[Original Xbox]** It is recommended to upgrade your hard drive to run at

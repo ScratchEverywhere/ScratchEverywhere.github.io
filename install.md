@@ -20,7 +20,7 @@ There are two methods to install the runtime:
 Download the `scratch-gamecube.zip` file in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-gamecube/main/Scratch%20Everywhere!%20GameCube%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20GameCube%20Nightly.zip).
 
 Unzip the file. Put your Scratch projects in the same place you put your `.dol`
 file.
@@ -32,7 +32,7 @@ Then it should be as simple as opening the app on your GameCube!
 Download the `.nds` file in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-nds/main/Scratch%20Everywhere!%20DS%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20DS%20Nightly.zip).
 
 Place the `.nds` file in your SD card, and put Scratch projects in
 `sd:/scratch-ds/`.
@@ -44,7 +44,7 @@ Then it should be as simple as running the app!
 Download the `scratch-wii.zip` file in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-wii/main/Scratch%20Everywhere!%20Wii%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Wii%20Nightly.zip).
 
 > [!NOTE]
 > Scratch Everywhere! is also on the
@@ -62,7 +62,7 @@ Then it should be as simple as opening the app in the Homebrew Menu on your Wii!
 Download the `.cia` file or `.3dsx` in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-3ds/main/Scratch%20Everywhere!%203DS%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%203DS%20Nightly.zip).
 
 > [!NOTE]
 > Scratch Everywhere! for 3DS is also on
@@ -106,7 +106,7 @@ using this menu!
 Download the `scratch-wiiu.zip` file in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-wiiu/main/Scratch%20Everywhere!%20Wii%20U%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Wii%20U%20Nightly.zip).
 
 > [!NOTE]
 > Scratch Everywhere! is also on the
@@ -125,7 +125,7 @@ Homebrew Launcher on your Wii U!
 Download the `scratch-nx.nro` file in the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-switch/main/Scratch%20Everywhere!%20Switch%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Switch%20Nightly.zip).
 
 > [!NOTE]
 > Scratch Everywhere! is also on the
@@ -141,7 +141,7 @@ Then it should be as simple as opening the app on your Nintendo Switch!
 Download the `scratch-psp.zip` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-psp/main/Scratch%20Everywhere!%20PSP%20Nightly.zip),
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20PSP%20Nightly.zip),
 and put it in your PSP's memory card in `PSP/GAME`.
 
 Put your Scratch Projects in `PSP/GAME/scratch-psp/scratch-everywhere/` (you
@@ -160,7 +160,7 @@ Then it should be as simple as opening the app on your PSP!
 Download the `scratch-vita.vpk` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-vita/main/Scratch%20Everywhere!%20Vita%20Nightly.zip),
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Vita%20Nightly.zip),
 transfer it over to the Vita's storage, and install it using VitaShell on your
 Vita.
 
@@ -180,7 +180,7 @@ LiveArea homescreen!
 Download the `scratch-ps4.pkg` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-ps4/main/Scratch%20Everywhere!%20PS4%20Nightly.zip),
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20PS4%20Nightly.zip),
 then install it using your preferred HEN, like GoldHEN, Mira, etc.
 
 Place your Scratch projects in `/data/scratch-ps4`. If the folder doesn't exist,
@@ -193,7 +193,7 @@ Then it should be as simple as opening the app on your PS4 from the XMB!
 Get your TV into [dev mode](https://www.webosbrew.org/devmode/) or
 [root it](https://www.webosbrew.org/rooting/) and download the
 `scratch-webos.ipk` file from the releases tab or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-webos/main/Scratch%20Everywhere!%20webOS%20Nightly.zip),
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20webOS%20Nightly.zip),
 then install it using webosbrew's
 [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop/releases)
 (Apps > Install).
@@ -222,7 +222,7 @@ Then it should be as simple as opening the app!
 Download the `scratch-xbox.zip` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-ps4/main/Scratch%20Everywhere!%20Original%20Xbox%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Original%20Xbox%20Nightly.zip).
 
 The `.zip` file contains two formats:
 
@@ -248,22 +248,46 @@ Then it should be as simple as running `default.xbe`!
 Download the `scratch-xbox360.xex` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-xbox360/main/Scratch%20Everywhere!%20Xbox%20360%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Xbox%20360%20Nightly.zip).
 
 Copy the file to your Xbox 360. Place it wherever you'd like, and place Scratch
 projects in a `scratch-everywhere-xbox360` folder located next to it.
 
 Then it should be as simple as running `scratch-xbox360.xex` from Aurora!
 
+## Playdate
+
+Download the `scratch-playdate.zip` file from the
+[Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
+or
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Playdate%20Nightly.zip).
+
+Unzip the file to get `scratch-playdate.pdx`, then sideload it onto your
+Playdate (for example, through the
+[sideloading page](https://play.date/account/sideload/) of your Playdate
+account).
+
+Place your Scratch projects in a `scratch-everywhere` folder inside of the app's
+data folder (`Data/io.github.scratcheverywhere.playdate/`), which you can access
+by mounting your Playdate as a USB data disk.
+
+Then it should be as simple as opening the app from your Playdate's launcher!
+
+> [!NOTE]
+> The Playdate has a 1-bit display, so projects are dithered. You can change the
+> dithering mode and brightness, and how the crank is used, in the project's
+> settings (see the [settings page](/settings#playdate-settings)). Keep projects
+> small, as the Playdate has very little memory.
+
 ## PC (Windows, Mac, Linux)
 
 Download the respective executable file for your operating system from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-pc/main):
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main):
 
 - Windows: `scratch-windows.exe`
-- Mac: `scratch-macOS`
+- Mac: the `.dmg` installer (or the zipped `Scratch Everywhere.app`)
 - Linux: `scratch-linux`
 
 > [!NOTE]
@@ -275,13 +299,18 @@ or
 > available as well), so you can just install it from there and keep it updated
 > that way!
 
-Place the executable file in a convenient location on your PC.
+Place the executable file in a convenient location on your PC. On macOS, open
+the `.dmg` and drag Scratch Everywhere! into your Applications folder.
+
+> [!NOTE]
+> The macOS app requires macOS 14.0 or newer.
 
 The location of Scratch projects depends on where (or how) you installed Scratch
 Everywhere!.
 
 - **Windows:** `C:\Users\{username}\Documents\scratch-everywhere`
-- **macOS:** Next to the executable
+- **macOS (app bundle):** `~/Documents/scratch-everywhere`
+- **macOS (bare executable):** Next to the executable
 - **Linux/BSD (installed to `$PATH`):**
   `/home/{username}/.local/share/scratch-everywhere`
 - **Linux/BSD (not installed to `$PATH`):** Next to the executable
@@ -293,7 +322,7 @@ Then it should be as simple as running the executable file!
 Download the `scratch-everywhere.so` file from the
 [Releases tab](https://github.com/ScratchEverywhere/ScratchEverywhere/releases)
 or
-[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly-ps4/main/Scratch%20Everywhere!%20Libretro%20Nightly.zip).
+[nightly build](https://nightly.link/ScratchEverywhere/ScratchEverywhere/workflows/nightly/main/Scratch%20Everywhere!%20Libretro%20Nightly.zip).
 
 Place it in the RetroArch cores directory, which you can find in Settings ->
 Directory -> Cores.
