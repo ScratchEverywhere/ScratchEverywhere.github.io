@@ -32,7 +32,7 @@ export type IconName =
 
 const REPO = "https://github.com/ScratchEverywhere/ScratchEverywhere";
 
-export const logo = `${REPO}/raw/main/gfx/menu/logo.png`;
+export const logo = `${REPO}/raw/main/gfx/menu/logo.svg`;
 export const demo = `${REPO}/raw/main/docs/demo.gif`;
 export const tagline = "Custom Scratch Runtime made in C++!";
 
