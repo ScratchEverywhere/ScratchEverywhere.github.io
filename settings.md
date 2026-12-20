@@ -90,6 +90,31 @@ support it, and Bytecode for everything else (including Playdate).
 The `--runtime` command line flag can be used to override this setting on
 platforms that support command line arguments.
 
+### Image Quality
+
+The quality level of bitmap images, and vector images (SVGs) if
+`High Quality SVGs` is disabled. Can be either `High`, `Medium`, or `Low`.
+
+- `High`: Best image quality, but uses more RAM.
+- `Medium`: Images are compressed to RGBA4 for images with transparency, or
+  RGB565 otherwise. A good middle ground.
+- `Low`: Images are compressed, and bitmap images are reduced to half size. Uses
+  the least RAM, but looks the worst.
+
+The default depends on the platform:
+
+- `Low`: GameCube, DS, 3DS, PSP, and Playdate
+- `Medium`: Wii and Vita
+- `High`: Everything else
+
+### Cache Images to Storage
+
+Caches images to your device's storage. Cached images load much faster, but take
+up storage space. Not available on Playdate, DS, Original Xbox, Xbox 360, or
+Flatland.
+
+Enabled by default on all supported platforms.
+
 ### Accurate Floats
 
 Makes the JIT do accurate double precision math using software routines, which
